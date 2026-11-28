@@ -2,7 +2,6 @@
   "domain": "myskoda_public",
   "name": "MyŠkoda Public API",
   "categories": [
-    "vehicles_transport",
     "vehicles_transport.cars_evs"
   ],
   "codeowners": [
