@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
+# local Home Assistant test config
+config/
+*.zip
+secrets.yaml

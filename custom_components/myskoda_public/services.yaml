@@ -1,0 +1,105 @@
+start_air_conditioning:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: myskoda_public
+    temperature:
+      required: false
+      example: 21.5
+      selector:
+        number:
+          min: 16
+          max: 29.5
+          step: 0.5
+          unit_of_measurement: "°C"
+    without_external_power:
+      required: false
+      selector:
+        boolean:
+
+start_auxiliary_heating:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: myskoda_public
+    temperature:
+      required: false
+      selector:
+        number:
+          min: 16
+          max: 29.5
+          step: 0.5
+          unit_of_measurement: "°C"
+    duration:
+      required: false
+      example: 30
+      selector:
+        number:
+          min: 1
+          max: 120
+          unit_of_measurement: min
+    start_mode:
+      required: false
+      selector:
+        select:
+          options:
+            - HEATING
+            - VENTILATION
+    spin:
+      required: false
+      selector:
+        text:
+          type: password
+
+update_charging_profile:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: myskoda_public
+    profile_id:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 9999999999
+          mode: box
+    target_soc:
+      required: false
+      selector:
+        number:
+          min: 50
+          max: 100
+          step: 10
+          unit_of_measurement: "%"
+    min_soc_enabled:
+      required: false
+      selector:
+        boolean:
+    min_soc:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 10
+          unit_of_measurement: "%"
+    max_charging_current:
+      required: false
+      selector:
+        select:
+          options:
+            - REDUCED
+            - MAXIMUM
+    auto_unlock_plug:
+      required: false
+      selector:
+        select:
+          options:
+            - PERMANENT
+            - "OFF"

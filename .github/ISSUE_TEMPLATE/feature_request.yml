@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This integration can only use what the MyŠkoda Public API offers
+        (https://public.api.connect.skoda-auto.cz/docs). Lock/unlock, honk & flash and
+        service data are not part of that API.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true

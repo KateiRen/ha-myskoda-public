@@ -1,0 +1,387 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MyŠkoda Public API",
+        "description": "Erstelle in der MyŠkoda-App (API-Schlüsselverwaltung) einen API-Schlüssel und gib ihn zusammen mit der FIN des Fahrzeugs ein, für das der Schlüssel gilt. Füge die Integration pro Fahrzeug einmal hinzu.",
+        "data": {
+          "api_key": "API-Schlüssel",
+          "vin": "FIN (VIN)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "API-Schlüssel erneuern",
+        "description": "Der API-Schlüssel für das Fahrzeug {vin} ist abgelaufen oder nicht mehr berechtigt. Erstelle in der MyŠkoda-App einen neuen Schlüssel und gib ihn hier ein.",
+        "data": {
+          "api_key": "API-Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Der API-Schlüssel ist ungültig oder abgelaufen.",
+      "vin_not_authorized": "Der API-Schlüssel gilt nicht für diese FIN.",
+      "vin_not_found": "Kein Fahrzeug mit dieser FIN gefunden.",
+      "invalid_vin": "Eine FIN hat 17 Zeichen.",
+      "rate_limited": "Anfragelimit erreicht, bitte später erneut versuchen.",
+      "cannot_connect": "Keine Verbindung zur Škoda-API.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Dieses Fahrzeug ist bereits eingerichtet.",
+      "reauth_successful": "API-Schlüssel aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "description": "Die API erlaubt etwa 20 Anfragen pro Stunde und Fahrzeug. Jede Abfrage, Aktualisierung und jeder Befehl zählt.",
+        "data": {
+          "scan_interval": "Abfrageintervall",
+          "refresh_after_command": "90 s nach einem Befehl aktualisieren",
+          "spin": "S-PIN (für die Standheizung nötig)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": {
+        "name": "Akkustand"
+      },
+      "electric_range": {
+        "name": "Elektrische Reichweite"
+      },
+      "charging_state": {
+        "name": "Ladestatus",
+        "state": {
+          "connect_cable": "Kabel anschließen",
+          "charging": "Lädt",
+          "conserving": "Ladeerhaltung",
+          "ready_for_charging": "Bereit zum Laden",
+          "discharging": "Entlädt",
+          "charging_interrupted": "Laden unterbrochen"
+        }
+      },
+      "charge_type": {
+        "name": "Ladeart",
+        "state": {
+          "ac": "AC",
+          "dc": "DC",
+          "off": "Aus"
+        }
+      },
+      "charging_power": {
+        "name": "Ladeleistung"
+      },
+      "charging_rate": {
+        "name": "Ladegeschwindigkeit"
+      },
+      "remaining_charging_time": {
+        "name": "Verbleibende Ladezeit"
+      },
+      "fully_charged_at": {
+        "name": "Vollständig geladen um"
+      },
+      "target_battery_level": {
+        "name": "Ziel-Ladestand"
+      },
+      "charge_mode": {
+        "name": "Lademodus",
+        "state": {
+          "manual": "Manuell",
+          "timer": "Timer",
+          "timer_charging_with_climatisation": "Timer mit Klimatisierung",
+          "preferred_charging_times": "Bevorzugte Ladezeiten",
+          "only_own_current": "Nur eigener Strom",
+          "immediate_discharging": "Sofortiges Entladen",
+          "home_storage_charging": "Heimspeicher-Laden"
+        }
+      },
+      "max_charge_current": {
+        "name": "Max. AC-Ladestrom"
+      },
+      "charging_care_mode": {
+        "name": "Akkuschonung",
+        "state": {
+          "activated": "Aktiviert",
+          "deactivated": "Deaktiviert"
+        }
+      },
+      "charging_location": {
+        "name": "Ladeort"
+      },
+      "fuel_level": {
+        "name": "Tankfüllstand"
+      },
+      "combustion_range": {
+        "name": "Verbrenner-Reichweite"
+      },
+      "total_range": {
+        "name": "Gesamtreichweite"
+      },
+      "adblue_range": {
+        "name": "AdBlue-Reichweite"
+      },
+      "odometer": {
+        "name": "Kilometerstand"
+      },
+      "climate_state": {
+        "name": "Klimatisierung",
+        "state": {
+          "off": "Aus",
+          "cooling": "Kühlen",
+          "heating": "Heizen",
+          "heating_auxiliary": "Zusatzheizung",
+          "ventilation": "Lüftung",
+          "completed": "Abgeschlossen",
+          "preheating": "Vorheizen",
+          "unknown": "Unbekannt",
+          "unsupported": "Nicht unterstützt"
+        }
+      },
+      "climate_target_temperature": {
+        "name": "Klimatisierung Zieltemperatur"
+      },
+      "climate_target_reached_at": {
+        "name": "Zieltemperatur erreicht um"
+      },
+      "auxiliary_heating_state": {
+        "name": "Standheizung",
+        "state": {
+          "off": "Aus",
+          "cooling": "Kühlen",
+          "heating": "Heizen",
+          "heating_auxiliary": "Zusatzheizung",
+          "ventilation": "Lüftung",
+          "completed": "Abgeschlossen",
+          "preheating": "Vorheizen",
+          "unknown": "Unbekannt",
+          "unsupported": "Nicht unterstützt"
+        }
+      },
+      "active_ventilation_state": {
+        "name": "Aktive Lüftung",
+        "state": {
+          "off": "Aus",
+          "cooling": "Kühlen",
+          "heating": "Heizen",
+          "heating_auxiliary": "Zusatzheizung",
+          "ventilation": "Lüftung",
+          "completed": "Abgeschlossen",
+          "preheating": "Vorheizen",
+          "unknown": "Unbekannt",
+          "unsupported": "Nicht unterstützt"
+        }
+      },
+      "parking_address": {
+        "name": "Parkadresse"
+      },
+      "last_vehicle_update": {
+        "name": "Letzte Fahrzeugmeldung"
+      },
+      "api_key_expires_at": {
+        "name": "API-Schlüssel läuft ab"
+      },
+      "rate_limit_remaining": {
+        "name": "Verbleibende API-Anfragen"
+      },
+      "data_errors": {
+        "name": "Datenfehler"
+      }
+    },
+    "binary_sensor": {
+      "doors_locked": {
+        "name": "Türen verriegelt"
+      },
+      "doors": {
+        "name": "Türen"
+      },
+      "windows": {
+        "name": "Fenster"
+      },
+      "lights": {
+        "name": "Licht"
+      },
+      "trunk": {
+        "name": "Kofferraum"
+      },
+      "bonnet": {
+        "name": "Motorhaube"
+      },
+      "sunroof": {
+        "name": "Schiebedach"
+      },
+      "charging": {
+        "name": "Laden"
+      },
+      "plug_connected": {
+        "name": "Ladekabel"
+      },
+      "plug_locked": {
+        "name": "Ladestecker-Verriegelung"
+      },
+      "in_saved_location": {
+        "name": "An gespeichertem Ladeort"
+      },
+      "moving": {
+        "name": "In Bewegung"
+      },
+      "window_heating_front": {
+        "name": "Frontscheibenheizung"
+      },
+      "window_heating_rear": {
+        "name": "Heckscheibenheizung"
+      }
+    },
+    "switch": {
+      "charging_switch": {
+        "name": "Laden"
+      },
+      "air_conditioning": {
+        "name": "Klimatisierung"
+      },
+      "auxiliary_heating": {
+        "name": "Standheizung"
+      },
+      "active_ventilation": {
+        "name": "Aktive Lüftung"
+      }
+    },
+    "number": {
+      "charge_limit": {
+        "name": "Ladelimit"
+      },
+      "climate_temperature_setpoint": {
+        "name": "Klimatisierungstemperatur"
+      }
+    },
+    "select": {
+      "charge_mode_select": {
+        "name": "Lademodus",
+        "state": {
+          "manual": "Manuell",
+          "timer": "Timer",
+          "timer_charging_with_climatisation": "Timer mit Klimatisierung",
+          "preferred_charging_times": "Bevorzugte Ladezeiten",
+          "only_own_current": "Nur eigener Strom",
+          "immediate_discharging": "Sofortiges Entladen",
+          "home_storage_charging": "Heimspeicher-Laden"
+        }
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Daten aktualisieren"
+      }
+    },
+    "device_tracker": {
+      "position": {
+        "name": "Position"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Der API-Schlüssel ist ungültig, abgelaufen oder gilt nicht für dieses Fahrzeug."
+    },
+    "rate_limited": {
+      "message": "Zu viele Anfragen - API oder Fahrzeug nehmen gerade keine Befehle an. Erneut versuchen nach {retry} s."
+    },
+    "operation_failed": {
+      "message": "Das Fahrzeug kann diesen Befehl nicht ausführen: {detail}"
+    },
+    "command_failed": {
+      "message": "Befehl fehlgeschlagen: {detail}"
+    },
+    "spin_missing": {
+      "message": "Hinterlege die S-PIN in den Optionen der Integration, um die Standheizung zu nutzen."
+    },
+    "unknown_device": {
+      "message": "Das gewählte Gerät ist kein Fahrzeug der MyŠkoda Public API."
+    },
+    "profile_not_found": {
+      "message": "Ladeprofil nicht gefunden (Fahrzeug steht an keinem gespeicherten Ort oder die ID ist falsch)."
+    }
+  },
+  "services": {
+    "start_air_conditioning": {
+      "name": "Klimatisierung starten",
+      "description": "Startet die Klimatisierung mit optionaler Zieltemperatur.",
+      "fields": {
+        "device_id": {
+          "name": "Fahrzeug",
+          "description": "Zu steuerndes Fahrzeug."
+        },
+        "temperature": {
+          "name": "Temperatur",
+          "description": "Ziel-Innenraumtemperatur in °C."
+        },
+        "without_external_power": {
+          "name": "Ohne externe Stromversorgung",
+          "description": "Klimatisierung auch ohne angeschlossenes Ladekabel erlauben."
+        }
+      }
+    },
+    "start_auxiliary_heating": {
+      "name": "Standheizung starten",
+      "description": "Startet die Standheizung (S-PIN erforderlich).",
+      "fields": {
+        "device_id": {
+          "name": "Fahrzeug",
+          "description": "Zu steuerndes Fahrzeug."
+        },
+        "temperature": {
+          "name": "Temperatur",
+          "description": "Ziel-Innenraumtemperatur in °C."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Laufzeit in Minuten."
+        },
+        "start_mode": {
+          "name": "Startmodus",
+          "description": "HEATING oder VENTILATION."
+        },
+        "spin": {
+          "name": "S-PIN",
+          "description": "Überschreibt die in den Optionen gespeicherte S-PIN."
+        }
+      }
+    },
+    "update_charging_profile": {
+      "name": "Ladeprofil ändern",
+      "description": "Ändert Einstellungen eines gespeicherten Ladeorts. Nicht angegebene Felder bleiben erhalten.",
+      "fields": {
+        "device_id": {
+          "name": "Fahrzeug",
+          "description": "Zu steuerndes Fahrzeug."
+        },
+        "profile_id": {
+          "name": "Profil-ID",
+          "description": "Standard: Profil des aktuellen Standorts."
+        },
+        "target_soc": {
+          "name": "Ziel-Ladestand",
+          "description": "Ziel-Ladestand in %."
+        },
+        "min_soc_enabled": {
+          "name": "Mindestladung aktiv",
+          "description": "Sofort laden unterhalb des Mindestladestands."
+        },
+        "min_soc": {
+          "name": "Mindestladestand",
+          "description": "Mindest-Akkustand in %."
+        },
+        "max_charging_current": {
+          "name": "Max. Ladestrom",
+          "description": "REDUCED / MAXIMUM"
+        },
+        "auto_unlock_plug": {
+          "name": "Stecker automatisch entriegeln",
+          "description": "PERMANENT / OFF"
+        }
+      }
+    }
+  }
+}

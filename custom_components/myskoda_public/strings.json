@@ -1,0 +1,387 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MyŠkoda Public API",
+        "description": "Create an API key in the MyŠkoda app (API key management) and enter it together with the VIN of the vehicle the key covers. Add the integration once per vehicle.",
+        "data": {
+          "api_key": "API key",
+          "vin": "VIN"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renew API key",
+        "description": "The API key for vehicle {vin} has expired or is no longer authorised. Create a new key in the MyŠkoda app and enter it here.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key is invalid or has expired.",
+      "vin_not_authorized": "The API key does not cover this VIN.",
+      "vin_not_found": "No vehicle found for this VIN.",
+      "invalid_vin": "A VIN has 17 characters.",
+      "rate_limited": "Rate limit reached, try again later.",
+      "cannot_connect": "Cannot connect to the Škoda API.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This vehicle is already configured.",
+      "reauth_successful": "API key updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "The API allows about 20 requests per hour per vehicle. Every poll, refresh and command counts.",
+        "data": {
+          "scan_interval": "Polling interval",
+          "refresh_after_command": "Refresh 90 s after a command",
+          "spin": "S-PIN (needed for auxiliary heating)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": {
+        "name": "Battery level"
+      },
+      "electric_range": {
+        "name": "Electric range"
+      },
+      "charging_state": {
+        "name": "Charging state",
+        "state": {
+          "connect_cable": "Connect cable",
+          "charging": "Charging",
+          "conserving": "Conserving",
+          "ready_for_charging": "Ready for charging",
+          "discharging": "Discharging",
+          "charging_interrupted": "Charging interrupted"
+        }
+      },
+      "charge_type": {
+        "name": "Charge type",
+        "state": {
+          "ac": "AC",
+          "dc": "DC",
+          "off": "Off"
+        }
+      },
+      "charging_power": {
+        "name": "Charging power"
+      },
+      "charging_rate": {
+        "name": "Charging rate"
+      },
+      "remaining_charging_time": {
+        "name": "Remaining charging time"
+      },
+      "fully_charged_at": {
+        "name": "Fully charged at"
+      },
+      "target_battery_level": {
+        "name": "Target battery level"
+      },
+      "charge_mode": {
+        "name": "Charge mode",
+        "state": {
+          "manual": "Manual",
+          "timer": "Timer",
+          "timer_charging_with_climatisation": "Timer with climatisation",
+          "preferred_charging_times": "Preferred charging times",
+          "only_own_current": "Own current only",
+          "immediate_discharging": "Immediate discharging",
+          "home_storage_charging": "Home storage charging"
+        }
+      },
+      "max_charge_current": {
+        "name": "Max AC charging current"
+      },
+      "charging_care_mode": {
+        "name": "Battery care mode",
+        "state": {
+          "activated": "Activated",
+          "deactivated": "Deactivated"
+        }
+      },
+      "charging_location": {
+        "name": "Charging location"
+      },
+      "fuel_level": {
+        "name": "Fuel level"
+      },
+      "combustion_range": {
+        "name": "Combustion range"
+      },
+      "total_range": {
+        "name": "Total range"
+      },
+      "adblue_range": {
+        "name": "AdBlue range"
+      },
+      "odometer": {
+        "name": "Odometer"
+      },
+      "climate_state": {
+        "name": "Climatisation",
+        "state": {
+          "off": "Off",
+          "cooling": "Cooling",
+          "heating": "Heating",
+          "heating_auxiliary": "Auxiliary heating",
+          "ventilation": "Ventilation",
+          "completed": "Completed",
+          "preheating": "Preheating",
+          "unknown": "Unknown",
+          "unsupported": "Unsupported"
+        }
+      },
+      "climate_target_temperature": {
+        "name": "Climatisation target temperature"
+      },
+      "climate_target_reached_at": {
+        "name": "Target temperature reached at"
+      },
+      "auxiliary_heating_state": {
+        "name": "Auxiliary heating",
+        "state": {
+          "off": "Off",
+          "cooling": "Cooling",
+          "heating": "Heating",
+          "heating_auxiliary": "Auxiliary heating",
+          "ventilation": "Ventilation",
+          "completed": "Completed",
+          "preheating": "Preheating",
+          "unknown": "Unknown",
+          "unsupported": "Unsupported"
+        }
+      },
+      "active_ventilation_state": {
+        "name": "Active ventilation",
+        "state": {
+          "off": "Off",
+          "cooling": "Cooling",
+          "heating": "Heating",
+          "heating_auxiliary": "Auxiliary heating",
+          "ventilation": "Ventilation",
+          "completed": "Completed",
+          "preheating": "Preheating",
+          "unknown": "Unknown",
+          "unsupported": "Unsupported"
+        }
+      },
+      "parking_address": {
+        "name": "Parking address"
+      },
+      "last_vehicle_update": {
+        "name": "Last vehicle update"
+      },
+      "api_key_expires_at": {
+        "name": "API key expires"
+      },
+      "rate_limit_remaining": {
+        "name": "Remaining API requests"
+      },
+      "data_errors": {
+        "name": "Data errors"
+      }
+    },
+    "binary_sensor": {
+      "doors_locked": {
+        "name": "Doors locked"
+      },
+      "doors": {
+        "name": "Doors"
+      },
+      "windows": {
+        "name": "Windows"
+      },
+      "lights": {
+        "name": "Lights"
+      },
+      "trunk": {
+        "name": "Trunk"
+      },
+      "bonnet": {
+        "name": "Bonnet"
+      },
+      "sunroof": {
+        "name": "Sunroof"
+      },
+      "charging": {
+        "name": "Charging"
+      },
+      "plug_connected": {
+        "name": "Charging cable"
+      },
+      "plug_locked": {
+        "name": "Charging plug lock"
+      },
+      "in_saved_location": {
+        "name": "At saved charging location"
+      },
+      "moving": {
+        "name": "Moving"
+      },
+      "window_heating_front": {
+        "name": "Front window heating"
+      },
+      "window_heating_rear": {
+        "name": "Rear window heating"
+      }
+    },
+    "switch": {
+      "charging_switch": {
+        "name": "Charging"
+      },
+      "air_conditioning": {
+        "name": "Air conditioning"
+      },
+      "auxiliary_heating": {
+        "name": "Auxiliary heating"
+      },
+      "active_ventilation": {
+        "name": "Active ventilation"
+      }
+    },
+    "number": {
+      "charge_limit": {
+        "name": "Charging limit"
+      },
+      "climate_temperature_setpoint": {
+        "name": "Climatisation temperature"
+      }
+    },
+    "select": {
+      "charge_mode_select": {
+        "name": "Charge mode",
+        "state": {
+          "manual": "Manual",
+          "timer": "Timer",
+          "timer_charging_with_climatisation": "Timer with climatisation",
+          "preferred_charging_times": "Preferred charging times",
+          "only_own_current": "Own current only",
+          "immediate_discharging": "Immediate discharging",
+          "home_storage_charging": "Home storage charging"
+        }
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh data"
+      }
+    },
+    "device_tracker": {
+      "position": {
+        "name": "Position"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "The API key is invalid, expired or does not cover this vehicle."
+    },
+    "rate_limited": {
+      "message": "Too many requests - the API or vehicle is not accepting commands right now. Retry after {retry} s."
+    },
+    "operation_failed": {
+      "message": "The vehicle cannot execute this command: {detail}"
+    },
+    "command_failed": {
+      "message": "Command failed: {detail}"
+    },
+    "spin_missing": {
+      "message": "Set the S-PIN in the integration options to use auxiliary heating."
+    },
+    "unknown_device": {
+      "message": "The selected device is not a MyŠkoda Public API vehicle."
+    },
+    "profile_not_found": {
+      "message": "Charging profile not found (the vehicle is not at a saved location, or the id is wrong)."
+    }
+  },
+  "services": {
+    "start_air_conditioning": {
+      "name": "Start air conditioning",
+      "description": "Start climatisation with an optional target temperature.",
+      "fields": {
+        "device_id": {
+          "name": "Vehicle",
+          "description": "Vehicle to control."
+        },
+        "temperature": {
+          "name": "Temperature",
+          "description": "Target cabin temperature in °C."
+        },
+        "without_external_power": {
+          "name": "Without external power",
+          "description": "Allow climatisation when not plugged in."
+        }
+      }
+    },
+    "start_auxiliary_heating": {
+      "name": "Start auxiliary heating",
+      "description": "Start the auxiliary heater (requires the S-PIN).",
+      "fields": {
+        "device_id": {
+          "name": "Vehicle",
+          "description": "Vehicle to control."
+        },
+        "temperature": {
+          "name": "Temperature",
+          "description": "Target cabin temperature in °C."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Run time in minutes."
+        },
+        "start_mode": {
+          "name": "Start mode",
+          "description": "HEATING or VENTILATION."
+        },
+        "spin": {
+          "name": "S-PIN",
+          "description": "Overrides the S-PIN stored in the options."
+        }
+      }
+    },
+    "update_charging_profile": {
+      "name": "Update charging profile",
+      "description": "Change settings of a saved charging location. Unchanged fields are kept.",
+      "fields": {
+        "device_id": {
+          "name": "Vehicle",
+          "description": "Vehicle to control."
+        },
+        "profile_id": {
+          "name": "Profile id",
+          "description": "Defaults to the profile of the current location."
+        },
+        "target_soc": {
+          "name": "Target state of charge",
+          "description": "Target charge level in %."
+        },
+        "min_soc_enabled": {
+          "name": "Minimum charge enabled",
+          "description": "Charge immediately below the minimum level."
+        },
+        "min_soc": {
+          "name": "Minimum state of charge",
+          "description": "Minimum battery level in %."
+        },
+        "max_charging_current": {
+          "name": "Max charging current",
+          "description": "REDUCED / MAXIMUM"
+        },
+        "auto_unlock_plug": {
+          "name": "Auto-unlock plug",
+          "description": "PERMANENT / OFF"
+        }
+      }
+    }
+  }
+}
